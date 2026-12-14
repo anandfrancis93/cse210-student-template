@@ -4,6 +4,10 @@ class Program
 {
     static void Main(string[] args)
     {
-        Console.WriteLine("Hello FinalProject World!");
+        Planner planner = new Planner();
+        FileManager fileManager = new FileManager("planner.txt");
+        Menu menu = new Menu(planner, fileManager);
+
+        menu.Run();
     }
 }
