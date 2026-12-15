@@ -23,7 +23,12 @@ public class Course
 
     public List<SchoolTask> GetTasks()
     {
-        return _tasks;
+        List<SchoolTask> tasks = new List<SchoolTask>();
+        foreach (SchoolTask task in _tasks)
+        {
+            tasks.Add(task);
+        }
+        return tasks;
     }
 
     public List<SchoolTask> GetIncompleteTasks()

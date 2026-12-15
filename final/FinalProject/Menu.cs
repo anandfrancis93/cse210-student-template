@@ -4,6 +4,7 @@ public class Menu
 {
     private Planner _planner;
     private FileManager _fileManager;
+    private InputReader _inputReader = new InputReader();
 
     public Menu(Planner planner, FileManager fileManager)
     {
@@ -61,8 +62,7 @@ public class Menu
 
     private void AddCourse()
     {
-        Console.Write("Course name: ");
-        string name = Console.ReadLine();
+        string name = _inputReader.ReadText("Course name: ");
 
         if (_planner.FindCourse(name) != null)
         {
@@ -104,23 +104,21 @@ public class Menu
             return null;
         }
 
-        Console.Write("Title: ");
-        string title = Console.ReadLine();
-        DateTime dueDate = ReadDate("Due date (MM/DD/YYYY): ");
+        string title = _inputReader.ReadText("Title: ");
+        DateTime dueDate = _inputReader.ReadDate("Due date (MM/DD/YYYY): ");
 
         if (type == "1")
         {
-            int points = ReadNumber("Points: ");
+            int points = _inputReader.ReadNumber("Points: ");
             return new Assignment(title, dueDate, points);
         }
         if (type == "2")
         {
-            Console.Write("Location: ");
-            string location = Console.ReadLine();
+            string location = _inputReader.ReadText("Location: ");
             return new Exam(title, dueDate, location);
         }
 
-        int pages = ReadNumber("Number of pages: ");
+        int pages = _inputReader.ReadNumber("Number of pages: ");
         return new Reading(title, dueDate, pages);
     }
 
@@ -161,7 +159,7 @@ public class Menu
             Console.WriteLine($"  {i + 1}. {tasks[i].GetDetails()}");
         }
 
-        int number = ReadNumber("Which task is complete? ");
+        int number = _inputReader.ReadNumber("Which task is complete? ");
         if (number < 1 || number > tasks.Count)
         {
             Console.WriteLine("That is not a valid task number.");
@@ -188,7 +186,7 @@ public class Menu
             Console.WriteLine($"  - {c.GetName()}");
         }
         Console.Write("Course name: ");
-        Course course = _planner.FindCourse(Console.ReadLine());
+        Course course = _planner.FindCourse(Console.ReadLine().Trim());
 
         if (course == null)
         {
@@ -197,27 +195,4 @@ public class Menu
         return course;
     }
 
-    // Helper: asks until the user types a whole number.
-    private int ReadNumber(string prompt)
-    {
-        int number;
-        Console.Write(prompt);
-        while (!int.TryParse(Console.ReadLine(), out number))
-        {
-            Console.Write("Please type a whole number: ");
-        }
-        return number;
     }
-
-    // Helper: asks until the user types a valid date.
-    private DateTime ReadDate(string prompt)
-    {
-        DateTime date;
-        Console.Write(prompt);
-        while (!DateTime.TryParse(Console.ReadLine(), out date))
-        {
-            Console.Write("Please type a date like 12/18/2026: ");
-        }
-        return date;
-    }
-}
